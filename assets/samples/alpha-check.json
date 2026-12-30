@@ -1,0 +1,35 @@
+{
+  "cat-sitting.png": {
+    "size": [
+      1245,
+      1263
+    ],
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 775989,
+    "partial_pixels": 796438
+  },
+  "cat-trotting.png": {
+    "size": [
+      1643,
+      957
+    ],
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 845115,
+    "partial_pixels": 727233
+  },
+  "cat-reaching.png": {
+    "size": [
+      1402,
+      1122
+    ],
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 962593,
+    "partial_pixels": 610449
+  }
+}
