@@ -18,35 +18,47 @@ Windows 滑鼠游標跟隨效果：一隻橘白貓追著游標跑。
 | 3D 模型 | ⚠️ 改用預先做好的動畫影格（`assets/cat/`），朝左時水平鏡射 |
 | 跑步時身後的淡色軌跡 | ❌ 未做 |
 | 片尾貓壓住游標「不讓上班」 | ❌ 未做；本程式不會移動或鎖住你的游標 |
-| 打包成點兩下就能開的小程式 | ⚠️ 以 `run.bat` 代替，仍需安裝 Python |
+| 打包成點兩下就能開的小程式 | ✅ 單一 exe，免安裝 |
 
-## 技術選擇：Python + Pillow + ctypes
+## 使用方式（64 位元 Windows 10 1703 以上、Windows 11）
 
-- 視窗用 `ctypes` 直接呼叫 Win32 的 `UpdateLayeredWindow`，逐像素透明，毛邊能自然融入任何背景。
-- [Pillow](https://python-pillow.org/) 是唯一的外部套件，負責讀取 PNG、平滑縮放與鏡射。這些步驟在 macOS 上也能執行，所以能先離線檢查畫面。
-- 行為邏輯、影格處理與視窗各自獨立，前兩者可以在任何平台測試。
+1. 把 `cat-cursor.exe` 放到任何資料夾，點兩下執行。不必安裝任何東西，也不需要其他檔案。
+2. 按 **Ctrl + Shift + F12** 結束。貓不會出現在工作列，也點不到，請記住這組快捷鍵。
 
-## 安裝與執行（Windows 10／11）
+exe 沒有數位簽章，第一次執行時 Windows 可能會跳出 SmartScreen 警告。確認檔案來源無誤後，按「其他資訊」→「仍要執行」。
 
-1. 從 <https://www.python.org/downloads/windows/> 安裝 Python。
-2. 把整個專案資料夾放到 Windows 電腦上（若是 zip，請先解壓縮），點兩下 `run.bat`。第一次執行會自動安裝 Pillow，需要網路。
-3. 按 **Ctrl + Shift + F12** 結束。貓不會出現在工作列，也點不到，請記住這組快捷鍵。
+### 調整大小（選填）
 
-如果沒有出現貓，在專案資料夾開啟終端機執行 `py cat_cursor.py`，就能看到錯誤訊息。
+在 `cat-cursor.exe` 旁邊用記事本建立 `cat-cursor.txt`，內容寫：
 
-### 調整大小
+```
+size = 220
+```
 
-用記事本打開 `settings.py`，修改 `CAT_SIZE`（48 到 512，預設 160），存檔後重新執行。只想試一次可以用 `run.bat --size 220`。
+數字介於 48 到 512，預設 160（坐姿約 118 像素高），會隨 Windows 的縮放比例放大。存檔後結束再重新執行即可。
 
-### 從 macOS 打包
+## 自行編譯
+
+在 macOS 上交叉編譯，需要 [rustup](https://rustup.rs/) 與 mingw-w64：
 
 ```sh
-git archive --format=zip --prefix=cat-cursor/ -o ~/Desktop/cat-cursor.zip HEAD
+brew install mingw-w64
+RUSTFLAGS="--remap-path-prefix=$HOME=home" \
+  cargo build --release --target x86_64-pc-windows-gnu
 ```
+
+`RUSTFLAGS` 那段是避免把你的使用者名稱寫進 exe。成品在 `target/x86_64-pc-windows-gnu/release/cat-cursor.exe`。Rust 版本與 target 由 `rust-toolchain.toml` 指定，rustup 會自動下載。
+
+## 技術選擇：Rust + Win32 API
+
+- 編譯成單一執行檔，影格與 `manifest.json` 都嵌在裡面，只用到 Windows 內建的 DLL。
+- 視窗用 `UpdateLayeredWindow` 逐像素透明，毛邊能自然融入任何背景。
+- 相依套件只有 `png`、`serde`、`serde_json` 與 `windows-sys`；縮放與鏡射自行實作。
+- 行為、影格與視窗各自獨立，前兩者可以在 macOS 上測試。
 
 ## 隱私
 
-程式會查詢常用按鍵是否被按下，只用來得到「有沒有在打字」這個是非值。不記錄按了哪個鍵，不寫檔，也不連網。
+程式會查詢常用按鍵是否被按下，只用來得到「有沒有在打字」這個是非值。不記錄按了哪個鍵，不寫檔，也不連網。唯一會讀取的檔案是選填的 `cat-cursor.txt`。
 
 ## 已知限制
 
@@ -58,16 +70,20 @@ git archive --format=zip --prefix=cat-cursor/ -o ~/Desktop/cat-cursor.zip HEAD
 
 ## 驗證狀態
 
-測試（任何平台，需先安裝 Pillow）：`python -m unittest`
+```sh
+cargo test                                     # 單元測試
+cargo run --example preview -- docs/poses.png  # 重新產生上方的合成圖
+```
 
-- **已在 macOS 驗證**：行為邏輯、影格載入與播放時間、腳底基線、鏡射、縮放後的透明邊緣；並用離線合成圖目視確認。主迴圈以模擬的 Windows API 跑過一遍。
-- **尚未在 Windows 實機驗證**：透明視窗的實際顯示、置頂、滑鼠穿透、不搶焦點、輸入偵測、結束快捷鍵、高 DPI 與多螢幕座標、`run.bat`（含自動安裝 Pillow），以及實際流暢度與 CPU 用量。
+- **已在 macOS 驗證**：行為邏輯、設定檔解析、影格載入與播放時間、腳底基線、鏡射、縮放後的透明邊緣；並用離線合成圖目視確認。改寫時也與先前的 Python 版逐步比對過行為與畫面。
+- **尚未在 Windows 實機驗證**：exe 能否正常啟動、透明視窗的實際顯示、置頂、滑鼠穿透、不搶焦點、輸入偵測、結束快捷鍵、高 DPI 與多螢幕座標、設定檔讀取與錯誤對話框，以及實際流暢度與 CPU 用量。
 
 ## 檔案
 
-- `settings.py`：顯示大小
-- `cat_cursor.py`：進入點、視窗與 Win32 呼叫
-- `cat_logic.py`：行為狀態機（距離、速度、秒數等參數在檔案開頭）
-- `cat_sprites.py`：載入影格、縮放、鏡射、對齊腳底
+- `src/logic.rs`：行為狀態機（距離、速度、秒數等參數在檔案開頭）
+- `src/sprites.rs`：載入影格、縮放、鏡射、對齊腳底
+- `src/config.rs`：解析 `cat-cursor.txt`
+- `src/win.rs`：視窗、輸入與主迴圈
+- `build.rs`：把影格嵌進執行檔
+- `examples/preview.rs`：產生離線合成圖
 - `assets/cat/`：影格與 `manifest.json`。`offsets_x` 是選填的逐格水平校正（原圖像素，正值往右），用來讓腳在換格時留在原地
-- `test_*.py`：單元測試
