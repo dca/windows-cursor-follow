@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 512,
+    "height": 512
+  },
+  "baseline": 470,
+  "center_x": 256,
+  "facing": "right",
+  "frame_path_base": "assets/cat",
+  "actions": {
+    "sit": {
+      "frames": [
+        "sit/00.png",
+        "sit/01.png",
+        "sit/02.png",
+        "sit/03.png"
+      ],
+      "fps": 3,
+      "loop": true,
+      "durations_ms": [
+        1800,
+        100,
+        120,
+        100
+      ]
+    },
+    "run": {
+      "frames": [
+        "run/00.png",
+        "run/01.png",
+        "run/02.png",
+        "run/03.png",
+        "run/04.png",
+        "run/05.png",
+        "run/06.png",
+        "run/07.png"
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "paw": {
+      "frames": [
+        "paw/00.png",
+        "paw/01.png",
+        "paw/02.png",
+        "paw/03.png",
+        "paw/04.png"
+      ],
+      "fps": 7,
+      "loop": false
+    },
+    "play": {
+      "frames": [
+        "play/00.png",
+        "play/01.png",
+        "play/02.png",
+        "play/03.png",
+        "play/04.png",
+        "play/05.png"
+      ],
+      "fps": 6,
+      "loop": true
+    },
+    "sleep": {
+      "frames": [
+        "sleep/00.png",
+        "sleep/01.png",
+        "sleep/02.png",
+        "sleep/03.png"
+      ],
+      "fps": 2,
+      "loop": true
+    }
+  }
+}

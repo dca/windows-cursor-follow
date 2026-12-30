@@ -1,0 +1,498 @@
+{
+  "sit": [
+    {
+      "file": "sit/00.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 72584,
+      "solid_bbox": [
+        71,
+        97,
+        413,
+        470
+      ]
+    },
+    {
+      "file": "sit/01.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 72591,
+      "solid_bbox": [
+        70,
+        98,
+        413,
+        471
+      ]
+    },
+    {
+      "file": "sit/02.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 72717,
+      "solid_bbox": [
+        71,
+        98,
+        414,
+        471
+      ]
+    },
+    {
+      "file": "sit/03.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 72612,
+      "solid_bbox": [
+        70,
+        98,
+        413,
+        470
+      ]
+    }
+  ],
+  "run": [
+    {
+      "file": "run/00.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 59608,
+      "solid_bbox": [
+        40,
+        205,
+        456,
+        471
+      ]
+    },
+    {
+      "file": "run/01.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 56137,
+      "solid_bbox": [
+        39,
+        207,
+        459,
+        470
+      ]
+    },
+    {
+      "file": "run/02.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 54375,
+      "solid_bbox": [
+        37,
+        213,
+        459,
+        470
+      ]
+    },
+    {
+      "file": "run/03.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 55131,
+      "solid_bbox": [
+        37,
+        219,
+        463,
+        470
+      ]
+    },
+    {
+      "file": "run/04.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 59896,
+      "solid_bbox": [
+        39,
+        203,
+        459,
+        469
+      ]
+    },
+    {
+      "file": "run/05.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 56920,
+      "solid_bbox": [
+        39,
+        207,
+        458,
+        469
+      ]
+    },
+    {
+      "file": "run/06.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 53155,
+      "solid_bbox": [
+        37,
+        207,
+        459,
+        469
+      ]
+    },
+    {
+      "file": "run/07.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 55067,
+      "solid_bbox": [
+        37,
+        215,
+        459,
+        470
+      ]
+    }
+  ],
+  "paw": [
+    {
+      "file": "paw/00.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 74566,
+      "solid_bbox": [
+        56,
+        95,
+        405,
+        470
+      ]
+    },
+    {
+      "file": "paw/01.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 72950,
+      "solid_bbox": [
+        40,
+        95,
+        387,
+        470
+      ]
+    },
+    {
+      "file": "paw/02.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 76029,
+      "solid_bbox": [
+        56,
+        96,
+        487,
+        470
+      ]
+    },
+    {
+      "file": "paw/03.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 72920,
+      "solid_bbox": [
+        42,
+        96,
+        389,
+        470
+      ]
+    },
+    {
+      "file": "paw/04.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 74566,
+      "solid_bbox": [
+        56,
+        95,
+        405,
+        470
+      ]
+    }
+  ],
+  "play": [
+    {
+      "file": "play/00.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 5104,
+      "solid_bbox": [
+        58,
+        165,
+        414,
+        470
+      ]
+    },
+    {
+      "file": "play/01.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 5407,
+      "solid_bbox": [
+        59,
+        156,
+        409,
+        470
+      ]
+    },
+    {
+      "file": "play/02.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 5099,
+      "solid_bbox": [
+        60,
+        158,
+        441,
+        470
+      ]
+    },
+    {
+      "file": "play/03.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 5303,
+      "solid_bbox": [
+        58,
+        158,
+        462,
+        470
+      ]
+    },
+    {
+      "file": "play/04.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 5206,
+      "solid_bbox": [
+        59,
+        163,
+        413,
+        470
+      ]
+    },
+    {
+      "file": "play/05.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 4948,
+      "solid_bbox": [
+        59,
+        162,
+        415,
+        470
+      ]
+    }
+  ],
+  "sleep": [
+    {
+      "file": "sleep/00.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 51881,
+      "solid_bbox": [
+        47,
+        292,
+        454,
+        470
+      ]
+    },
+    {
+      "file": "sleep/01.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 52250,
+      "solid_bbox": [
+        47,
+        292,
+        454,
+        470
+      ]
+    },
+    {
+      "file": "sleep/02.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 53051,
+      "solid_bbox": [
+        47,
+        292,
+        454,
+        470
+      ]
+    },
+    {
+      "file": "sleep/03.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "partial_pixels": 52307,
+      "solid_bbox": [
+        47,
+        292,
+        454,
+        470
+      ]
+    }
+  ]
+}
