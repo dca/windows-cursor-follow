@@ -1,9 +1,9 @@
 # windows-cursor-follow
 
-Windows 滑鼠游標跟隨效果：一隻繫橘領巾的黑貓追著游標跑。
+Windows 滑鼠游標跟隨效果：一隻橘白貓追著游標跑。
 參考：https://www.threads.com/share/GE1S7R9Xa （@pyjerry0616）
 
-![各種姿勢](docs/poses.png)
+![各動作影格在不同背景上的合成結果](docs/poses.png)
 
 ## 對參考效果的理解
 
@@ -12,31 +12,37 @@ Windows 滑鼠游標跟隨效果：一隻繫橘領巾的黑貓追著游標跑。
 | 參考效果 | 本專案 |
 | --- | --- |
 | 追著游標小跑，保持距離不擋點擊 | ✅ 太遠就追、太近就退開；視窗設為滑鼠穿透 |
-| 按滑鼠時同步伸掌 | ✅ 左右鍵皆可，掌會伸向游標 |
+| 按滑鼠時同步伸掌 | ✅ 左右鍵皆可，朝游標那一側伸掌；按住時掌會停在半空 |
 | 打字時縮小、半透明 | ✅ 停止打字約 1.5 秒後恢復 |
 | 閒置時撥毛球，玩累趴睡 | ✅ 閒置 8 秒玩球、18 秒睡著，有動靜會醒來 |
-| 3D 模型 | ❌ 改用程式繪製的 2D 向量圖 |
+| 3D 模型 | ⚠️ 改用預先做好的動畫影格（`assets/cat/`），朝左時水平鏡射 |
 | 跑步時身後的淡色軌跡 | ❌ 未做 |
 | 片尾貓壓住游標「不讓上班」 | ❌ 未做；本程式不會移動或鎖住你的游標 |
 | 打包成點兩下就能開的小程式 | ⚠️ 以 `run.bat` 代替，仍需安裝 Python |
 
-## 技術選擇：Python + tkinter + ctypes
+## 技術選擇：Python + Pillow + ctypes
 
-- 只用標準函式庫，不必 `pip install`，也不必編譯，是最簡單能跑的做法。
-- tkinter 在 Windows 上支援去背、置頂與半透明；滑鼠穿透與讀取輸入用 `ctypes` 呼叫 Win32 API。
-- 行為邏輯與視窗分離，可以在 macOS 上測試。
-- 沒選 AutoHotkey：向量動畫要另接 GDI+，邏輯也難在 macOS 測試。
-- 沒選 C#/WPF：畫質較好（有反鋸齒），但需要 .NET SDK 建置。若日後要更精緻的畫面或單一 exe，可以考慮改用。
+- 視窗用 `ctypes` 直接呼叫 Win32 的 `UpdateLayeredWindow`，逐像素透明，毛邊能自然融入任何背景。
+- [Pillow](https://python-pillow.org/) 是唯一的外部套件，負責讀取 PNG、平滑縮放與鏡射。這些步驟在 macOS 上也能執行，所以能先離線檢查畫面。
+- 行為邏輯、影格處理與視窗各自獨立，前兩者可以在任何平台測試。
 
 ## 安裝與執行（Windows 10／11）
 
-1. 從 <https://www.python.org/downloads/windows/> 安裝 Python 3.8 以上版本，保留預設勾選的「tcl/tk and IDLE」。
-2. 下載本專案，點兩下 `run.bat`。
+1. 從 <https://www.python.org/downloads/windows/> 安裝 Python。
+2. 把整個專案資料夾放到 Windows 電腦上（若是 zip，請先解壓縮），點兩下 `run.bat`。第一次執行會自動安裝 Pillow，需要網路。
 3. 按 **Ctrl + Shift + F12** 結束。貓不會出現在工作列，也點不到，請記住這組快捷鍵。
 
-調整大小（0.3 到 4）：`run.bat --size 1.5`
-
 如果沒有出現貓，在專案資料夾開啟終端機執行 `py cat_cursor.py`，就能看到錯誤訊息。
+
+### 調整大小
+
+用記事本打開 `settings.py`，修改 `CAT_SIZE`（48 到 512，預設 160），存檔後重新執行。只想試一次可以用 `run.bat --size 220`。
+
+### 從 macOS 打包
+
+```sh
+git archive --format=zip --prefix=cat-cursor/ -o ~/Desktop/cat-cursor.zip HEAD
+```
 
 ## 隱私
 
@@ -47,18 +53,21 @@ Windows 滑鼠游標跟隨效果：一隻繫橘領巾的黑貓追著游標跑。
 - 以系統管理員身分執行的視窗在前景時，偵測不到打字與點擊。
 - 獨占全螢幕的遊戲可能會蓋住貓。
 - 各螢幕縮放比例不同時，貓的大小以啟動時的設定為準。
-- 圖案邊緣沒有反鋸齒。
+- 伸掌只有左右兩個方向，不會朝正上方或正下方伸。
+- 剛醒來沒有專用影格，會先坐起來停頓半秒。
 
 ## 驗證狀態
 
-測試（任何平台）：`python -m unittest`
+測試（任何平台，需先安裝 Pillow）：`python -m unittest`
 
-- **已在 macOS 驗證**：行為邏輯的單元測試、語法，以及用 Tk 8.6 畫出上方各姿勢圖。
-- **尚未在 Windows 實機驗證**：去背、置頂、滑鼠穿透、不搶焦點、輸入偵測、結束快捷鍵、高 DPI 與多螢幕座標、`run.bat`，以及實際流暢度與 CPU 用量。
+- **已在 macOS 驗證**：行為邏輯、影格載入與播放時間、腳底基線、鏡射、縮放後的透明邊緣；並用離線合成圖目視確認。主迴圈以模擬的 Windows API 跑過一遍。
+- **尚未在 Windows 實機驗證**：透明視窗的實際顯示、置頂、滑鼠穿透、不搶焦點、輸入偵測、結束快捷鍵、高 DPI 與多螢幕座標、`run.bat`（含自動安裝 Pillow），以及實際流暢度與 CPU 用量。
 
 ## 檔案
 
+- `settings.py`：顯示大小
 - `cat_cursor.py`：進入點、視窗與 Win32 呼叫
 - `cat_logic.py`：行為狀態機（距離、速度、秒數等參數在檔案開頭）
-- `cat_draw.py`：畫貓
-- `test_cat_logic.py`：單元測試
+- `cat_sprites.py`：載入影格、縮放、鏡射、對齊腳底
+- `assets/cat/`：影格與 `manifest.json`。`offsets_x` 是選填的逐格水平校正（原圖像素，正值往右），用來讓腳在換格時留在原地
+- `test_*.py`：單元測試

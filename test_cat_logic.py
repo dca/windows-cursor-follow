@@ -50,15 +50,45 @@ class CatTest(unittest.TestCase):
         states = run(cat, 3, (1900, 1060))
         self.assertEqual(states[-1], L.SIT)
         self.assertLessEqual(cat.x, 1920)
-        self.assertLessEqual(cat.y, 1080)
+        self.assertLessEqual(cat.feet[1], 1080)
+
+    def test_starts_on_screen_even_if_spawned_outside(self):
+        cat = Cat(-2030, 500, BOUNDS)
+        cat.update(DT, Inputs((-1920, 500)))
+        self.assertGreaterEqual(cat.x, -1920)
 
     def test_click_paws_toward_cursor_then_ends(self):
         cat = Cat(500, 500, BOUNDS)
         cat.update(DT, Inputs((400, 500), clicking=True))
         self.assertEqual(cat.state, L.PAW)
-        self.assertEqual(cat.paw_dir, (-1.0, 0.0))
         self.assertEqual(cat.facing, -1)
         self.assertEqual(run(cat, 1, (400, 500))[-1], L.SIT)
+
+    def test_holding_button_keeps_paw_extended_then_finishes(self):
+        cat = Cat(500, 500, BOUNDS)
+        run(cat, 2, (620, 500), clicking=True)
+        self.assertEqual((cat.state, cat.anim_time), (L.PAW, cat.paw_peak))
+        run(cat, 0.3, (620, 500))
+        self.assertGreater(cat.anim_time, cat.paw_peak)
+        cat.update(DT, Inputs((620, 500), clicking=True))  # 收回途中再點，重新伸出
+        self.assertEqual(cat.anim_time, cat.paw_peak)
+        self.assertEqual(run(cat, 1, (620, 500))[-1], L.SIT)
+
+    def test_animation_restarts_when_action_changes(self):
+        cat = Cat(500, 500, BOUNDS)
+        run(cat, 2, (620, 500))
+        self.assertGreater(cat.anim_time, 1.9)
+        cat.update(DT, Inputs((1500, 500)))
+        self.assertEqual((cat.action, cat.anim_time), ("run", 0.0))
+
+    def test_feet_stay_put_across_actions_and_typing(self):
+        cat = Cat(500, 500, BOUNDS)
+        feet = cat.feet
+        run(cat, 1, (620, 500), clicking=True)
+        run(cat, 2, (620, 500), typing=True)
+        run(cat, L.SLEEP_AFTER + 1, (620, 500))
+        self.assertEqual(cat.state, L.SLEEP)
+        self.assertEqual(cat.feet, feet)
 
     def test_typing_shrinks_and_fades_then_recovers(self):
         cat = Cat(500, 500, BOUNDS)

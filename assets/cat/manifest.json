@@ -47,6 +47,13 @@
         "paw/03.png",
         "paw/04.png"
       ],
+      "offsets_x": [
+        7,
+        24,
+        7,
+        24,
+        7
+      ],
       "fps": 7,
       "loop": false
     },
@@ -58,6 +65,14 @@
         "play/03.png",
         "play/04.png",
         "play/05.png"
+      ],
+      "offsets_x": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
       ],
       "fps": 6,
       "loop": true
