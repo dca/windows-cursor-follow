@@ -5,6 +5,10 @@ Windows 滑鼠游標跟隨效果：一隻橘白貓追著游標跑。
 
 ![各動作影格在不同背景上的合成結果](docs/poses.png)
 
+## 下載
+
+到 [Releases](https://github.com/dca/windows-cursor-follow/releases) 下載 `cat-cursor.exe`，不必自行編譯。
+
 ## 對參考效果的理解
 
 貼文內文、作者留言的「製作筆記」與 10 秒示範影片（以每秒 2 格抽圖檢視）都讀得到。它不是拖尾或光暈，而是**桌面寵物**：系統游標維持原樣，旁邊有一隻 3D 黑貓跟著互動。
